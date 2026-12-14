@@ -6,6 +6,12 @@ The worked examples follow **Project Keystone**, a fictional supply-chain re-pla
 
 > Keystone, Meridian Commerce, Atlas and every person-role, number and date are fictional. They exist to show the craft, not to describe any real company.
 
+### ▶ Watch the 3-minute overview
+
+[![TPM Playbook: 3-minute overview video](docs/tpm-playbook-overview.jpg)](https://raghuramrnair4u.github.io/#projects)
+
+Plays on [raghuramrnair4u.github.io](https://raghuramrnair4u.github.io/#projects), or download [docs/tpm-playbook-overview.mp4](docs/tpm-playbook-overview.mp4) (7.5 MB). It covers what's inside, how the work back plan works, the weekly rhythm, and how to use the skills with Claude.
+
 ---
 
 ## The artifacts
@@ -92,6 +98,7 @@ program/            The fictional program: fact sheet, teams, architecture, chal
 skills/<artifact>/  SKILL.md + template.md for each TPM artifact (20 skills)
 examples/keystone/  Each artifact filled in for Keystone (all consistent with program/ and data/)
 data/               Work back plan, RAID log, dependencies and holidays as CSV
+docs/               3-minute overview video and poster
 scripts/            workback.py · raid_report.py · package_skills.py
 ```
 
