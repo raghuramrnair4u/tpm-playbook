@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>TPM Playbook overview</title>
+<style>
+:root{--bg:#e9eaec;--ink:#0c0c0d;--mute:#55575c;--line:#c9cbcf;--panel:#f6f6f7;--acc:#ff4f00;--night:#141517;--nink:#ececee;--nmute:#9a9ca2;--yel:#e0a800;--grn:#2e9e5b}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+.scene{position:absolute;inset:0;padding:110px 130px;display:none;background:var(--bg)}
+.scene.on{display:block}
+.dark{background:var(--night);color:var(--nink)}
+.kick{font-size:28px;color:var(--acc);font-weight:600;margin-bottom:22px}
+h1{font-size:150px;font-weight:600;letter-spacing:-.035em;line-height:1}
+h2{font-size:68px;font-weight:600;letter-spacing:-.025em;line-height:1.08;max-width:1500px}
+.lede{font-size:38px;line-height:1.35;color:var(--mute);max-width:1400px;margin-top:30px}
+.dark .lede{color:var(--nmute)}
+.cap{position:absolute;left:130px;right:130px;bottom:80px;font-size:34px;line-height:1.35;color:var(--ink);border-top:2px solid var(--ink);padding-top:22px;max-width:1660px}
+.dark .cap{color:var(--nink);border-color:var(--nink)}
+.cap b{color:var(--acc);font-weight:600}
+.mono{font-family:"DejaVu Sans Mono",monospace}
+.chip{display:inline-block;padding:14px 24px;border:2px solid var(--line);background:var(--panel);border-radius:10px;font-size:28px;font-weight:500}
+.dark .chip{background:#1f2023;border-color:#34363b}
+</style></head><body>
+
+<!-- S1 title -->
+<section class="scene" id="s1">
+<div class="kick" data-in=".2">Open source · MIT licensed · github.com/raghuramrnair4u/tpm-playbook</div>
+<h1 data-in=".45" data-d=".8">TPM Playbook</h1>
+<p class="lede" data-in="1.2" style="font-size:44px;color:var(--ink);max-width:1500px">Every artifact a Technical Program Manager produces, as Claude skills, templates and worked examples.</p>
+<div id="s1scale" style="position:absolute;left:130px;right:130px;top:690px;height:120px">
+ <div id="s1bar" style="position:absolute;left:0;top:40px;height:4px;background:var(--ink);width:0"></div>
+ <div id="s1dot" style="position:absolute;top:30px;width:24px;height:24px;border-radius:50%;background:var(--acc);left:0;opacity:0"></div>
+ <div id="s1ticks"></div>
+</div>
+<div style="position:absolute;left:130px;bottom:90px;font-size:32px" data-in="2.6"><b style="font-weight:600">Raghuram Nair</b> <span style="color:var(--mute)">· Senior Technical Program Manager</span></div>
+<div style="position:absolute;right:130px;bottom:90px;font-size:32px;color:var(--mute)" data-in="2.8">3-minute overview</div>
+</section>
+
+<!-- S2 problem -->
+<section class="scene" id="s2">
+<h2 data-in=".2">Big programs run on artifacts.</h2>
+<div id="s2chips" style="display:flex;flex-wrap:wrap;gap:18px;margin-top:60px;max-width:1660px"></div>
+<div id="s2hub" style="position:absolute;left:130px;top:600px;display:flex;align-items:center;gap:28px" data-in="7.6">
+ <span class="chip" style="background:var(--ink);color:#fff;border-color:var(--ink);font-size:32px">One set of program facts</span><span style="font-size:30px;color:var(--mute)">← every artifact draws from it, so the numbers always match</span>
+</div>
+<div class="cap" data-in="6.6">The hard part isn't writing them. It's keeping them <b>consistent</b>, every week, across <b>12 VP-level teams</b>.</div>
+</section>
+
+<!-- S3 inside -->
+<section class="scene" id="s3">
+<h2 data-in=".2">20 skills · 20 templates · 20 worked examples</h2>
+<div data-in="1.1" style="margin-top:48px;background:var(--ink);color:#fff;border-radius:12px;padding:22px 30px;font-size:30px;display:flex;gap:24px;align-items:center"><span class="mono" style="color:var(--acc)">tpm-program-orchestrator</span><span>loads your program facts, then routes to the right skill</span></div>
+<div id="s3cols" style="display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:26px"></div>
+<div class="cap" data-in="6.4">Each skill tells Claude <b>what to gather</b>, <b>how to build</b> the artifact, and the <b>quality bar</b> it has to pass.</div>
+</section>
+
+<!-- S4 keystone -->
+<section class="scene" id="s4">
+<div style="display:grid;grid-template-columns:900px 1fr;gap:60px">
+<div>
+ <div class="kick" data-in=".2">The worked example</div>
+ <h2 data-in=".35">Project Keystone</h2>
+ <p class="lede" data-in=".9" style="font-size:34px">A fictional supply-chain re-platform: replace a nightly-batch planner with real-time re-planning, before the peak code freeze.</p>
+ <div id="s4stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px 30px;margin-top:56px"></div>
+</div>
+<svg id="s4hub" width="640" height="640" viewBox="0 0 640 640" style="margin-top:40px"></svg>
+</div>
+<div id="s4probs" style="position:absolute;left:130px;right:130px;bottom:90px;display:flex;flex-wrap:wrap;gap:14px"></div>
+</section>
+
+<!-- S5 WBP concept -->
+<section class="scene" id="s5">
+<h2 data-in=".2" style="font-size:62px">Work back plan: start from the date that can't move.</h2>
+<svg id="s5svg" width="1660" height="660" viewBox="0 0 1660 660" style="position:absolute;left:130px;top:250px"></svg>
+<div class="cap" id="s5cap1" data-in="16.2">Lowest float = <b>critical path</b>. Here it runs through <b>solver v1</b>, with zero days of margin to the pilot.</div>
+</section>
+
+<!-- S6 terminal -->
+<section class="scene dark" id="s6">
+<div style="background:#0b0b0c;border:2px solid #2a2c30;border-radius:14px;overflow:hidden">
+ <div style="height:46px;background:#1c1d20;display:flex;gap:10px;align-items:center;padding:0 18px"><i style="width:14px;height:14px;border-radius:50%;background:#ff5f56"></i><i style="width:14px;height:14px;border-radius:50%;background:#ffbd2e"></i><i style="width:14px;height:14px;border-radius:50%;background:#27c93f"></i><span class="mono" style="margin-left:18px;color:var(--nmute);font-size:20px">tpm-playbook</span></div>
+ <pre class="mono" id="s6term" style="padding:28px 32px;font-size:27px;line-height:1.5;height:430px;white-space:pre-wrap;color:var(--nink)"></pre>
+</div>
+<div style="margin-top:34px;font-size:28px;color:var(--nmute)" data-in="8.6">Critical path into GA</div>
+<div id="s6chain" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px"></div>
+<div class="cap" data-in="14">Standard-library Python: reads a CSV plan, writes a <b>Markdown report</b> and a <b>Gantt chart</b>.</div>
+</section>
+
+<!-- S7 dependency margin -->
+<section class="scene" id="s7">
+<h2 data-in=".2">Turn float into commitments teams can hold.</h2>
+<p class="lede mono" data-in=".7" style="font-size:26px">raid_report.py · margin = working days from committed date to need-by date</p>
+<div id="s7rows" style="margin-top:70px;display:grid;gap:30px"></div>
+<div class="cap" data-in="8.6">Sorted by margin, the top rows <b>are</b> Monday's dependency-sync agenda.</div>
+</section>
+
+<!-- S8 rhythm -->
+<section class="scene" id="s8">
+<h2 data-in=".2">A weekly operating rhythm, one skill per ritual.</h2>
+<div id="s8cards" style="display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:50px"></div>
+<div id="s8mail" data-in="7.2" data-d=".8" style="margin-top:40px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:30px 36px;box-shadow:0 12px 30px rgba(0,0,0,.08)">
+ <div style="font-size:24px;color:var(--mute)">Friday · weekly-status-email</div>
+ <div style="font-size:31px;font-weight:600;margin-top:8px">[Keystone] Week 50 status: <span style="color:var(--yel)">●</span> Yellow: pilot holds, but the solver now has zero days of margin</div>
+ <div style="font-size:27px;line-height:1.5;margin-top:14px;color:#26272a">• GA 2027-09-15 holds with 8 working days of float.<br>• Solver p95 improved 235 → 210 s (target 90 s).<br>• Ask: VP Carrier Relations + VP Finance, approve 4 contract engineers by 2026-12-18.</div>
+</div>
+<div class="cap" data-in="9.4">Each skill encodes its ritual's rules, like the status email's <b>"answer in the first three lines"</b>.</div>
+</section>
+
+<!-- S9 install -->
+<section class="scene dark" id="s9">
+<h2 data-in=".2">Use it with Claude in three steps.</h2>
+<div id="s9steps" style="display:grid;gap:30px;margin-top:60px"></div>
+<div class="cap" data-in="5.6">No Claude? Every <b>SKILL.md</b> doubles as a checklist, and every template works by hand.</div>
+</section>
+
+<!-- S10 chat demo -->
+<section class="scene" id="s10">
+<div style="display:grid;grid-template-columns:1fr 520px;gap:50px;height:100%">
+<div style="background:#fff;border:2px solid var(--line);border-radius:18px;padding:36px 40px;position:relative;height:770px;overflow:hidden">
+ <div data-in=".3" style="margin-left:auto;max-width:900px;background:var(--ink);color:#fff;border-radius:16px;padding:22px 28px;font-size:27px;line-height:1.45"><div style="font-size:20px;color:#bbb;margin-bottom:6px">You</div>Write this week's status email. Notes: solver p95 235 → 210 s; schema registry fix moves to Jan 6; 2 more carriers live (22 of 40); need contractor approval.</div>
+ <div style="margin-top:28px;font-size:20px;color:var(--mute)" data-in="5.2">Claude</div>
+ <pre id="s10resp" style="margin-top:8px;font-family:Inter,sans-serif;white-space:pre-wrap;font-size:26px;line-height:1.5;color:#1d1e20"></pre>
+</div>
+<div>
+ <div class="kick" data-in="1.6" style="font-size:26px">What happens behind the scenes</div>
+ <div id="s10steps" style="display:grid;gap:16px"></div>
+</div>
+</div>
+<div class="cap" data-in="10.6" style="bottom:46px;font-size:30px;padding-top:14px">Facts first, then the skill, so <b>every number matches the plan</b>.</div>
+</section>
+
+<!-- S11 story -->
+<section class="scene" id="s11">
+<h2 data-in=".2">Every artifact tells the same story.</h2>
+<div id="s11chain" style="display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:80px"></div>
+<div data-in="6.4" style="margin-top:60px;font-size:34px;line-height:1.4;max-width:1500px">One failed test on <b>2026-12-03</b> shows up, with the same numbers, in six artifacts by <b>2026-12-17</b>. That consistency is what the orchestrator skill protects.</div>
+<div class="cap" data-in="8.2">Read <b>examples/keystone</b> in this order to see how a TPM runs a week.</div>
+</section>
+
+<!-- S12 outro -->
+<section class="scene dark" id="s12">
+<div class="kick" data-in=".2">Get the playbook</div>
+<div class="mono" data-in=".5" data-d=".8" style="font-size:66px;font-weight:700;letter-spacing:-.01em;margin-top:10px">github.com/raghuramrnair4u/<span style="color:var(--acc)">tpm-playbook</span></div>
+<div style="margin-top:70px;display:grid;gap:22px;font-size:36px;color:var(--nmute)">
+ <div data-in="1.4">20 skills, templates and worked examples for the full program lifecycle</div>
+ <div data-in="1.8">Work back plan and RAID scripts in standard-library Python</div>
+ <div data-in="2.2">MIT licensed: use it on your own programs</div>
+</div>
+<div style="position:absolute;left:130px;right:130px;bottom:100px;display:flex;justify-content:space-between;font-size:34px;border-top:2px solid #34363b;padding-top:26px" data-in="2.8"><span><b style="font-weight:600">Raghuram Nair</b> · Senior Technical Program Manager</span><span style="color:var(--nmute)">raghuramrnair4u.github.io</span></div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s), clamp=x=>Math.max(0,Math.min(1,x)), ease=p=>1-Math.pow(1-p,3);
+const NS='http://www.w3.org/2000/svg';
+const sv=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e};
+const hooks={}, ends={};
+
+// ---------- S1
+const ticks=['Start','Plan','Run','Launch','Learn'];
+$('#s1ticks').innerHTML=ticks.map((t,i)=>`<div style="position:absolute;left:${i*25}%;top:62px;transform:translateX(${i==0?0:i==4?-100:-50}%)"><div data-in="${1.9+i*.15}" style="font-size:30px;font-weight:500">${t}</div></div><div data-in="${1.9+i*.15}" style="position:absolute;left:${i*25}%;top:28px;width:3px;height:28px;background:var(--ink)"></div>`).join('');
+hooks.s1=t=>{const p=ease(clamp((t-1.6)/1.6));$('#s1bar').style.width=(p*100)+'%';const d=$('#s1dot');d.style.opacity=p>0?1:0;d.style.left=`calc(${p*100}% - 12px)`};ends.s1=3.6;
+
+// ---------- S2
+const arts=['Program charter','PR/FAQ','Work back plan','RACI','Dependency map','Metrics and OKRs','Comms plan','Operating plan','RAID log','Status email','WPR','WBR','Escalation','Executive brief','Decision log','Change request','Go/no-go','Cutover runbook','Postmortem'];
+$('#s2chips').innerHTML=arts.map((a,i)=>`<span class="chip s2c" data-in="${1+i*.12}" data-d=".4">${a}</span>`).join('');
+hooks.s2=t=>{const on=t>8.2;document.querySelectorAll('.s2c').forEach((c,i)=>{const p=clamp((t-8.2-i*.04)/.3);c.style.borderColor=p>0.5?'var(--acc)':'var(--line)';c.style.background=p>0.5?'#fff':'var(--panel)'})};ends.s2=9.4;
+
+// ---------- S3
+const phases=[['Start',['Program charter','PR/FAQ']],['Plan',['Work back plan','RACI matrix','Dependency map','Metrics and OKRs','Comms plan','Operating plan']],['Run',['RAID log','Status email','WPR','WBR','Escalation','Executive brief','Notes and decisions','Change request']],['Launch',['Launch readiness','Cutover runbook']],['Learn',['Postmortem (COE)']]];
+let k=0;$('#s3cols').innerHTML=phases.map(([p,items],ci)=>`<div><div data-in="${1.5+ci*.2}" style="font-size:30px;font-weight:600;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:12px">${p}</div>${items.map(it=>`<div data-in="${1.8+(k++)*.1}" data-d=".35" style="font-size:25px;padding:9px 14px;margin-bottom:8px;background:var(--panel);border:1.5px solid var(--line);border-radius:8px${it=='Work back plan'?';border-color:var(--acc);color:var(--acc);font-weight:600':''}">${it}</div>`).join('')}</div>`).join('');
+
+// ---------- S4
+const stats=[['12','VP-level orgs'],['38','fulfillment centers'],['140','carriers'],['~180','engineers'],['$46M','budget'],['8','hard technical problems']];
+$('#s4stats').innerHTML=stats.map((s,i)=>`<div data-in="${1.6+i*.15}"><div style="font-size:72px;font-weight:600;letter-spacing:-.02em;line-height:1">${s[0]}</div><div style="font-size:26px;color:var(--mute);margin-top:8px">${s[1]}</div></div>`).join('');
+const teams=['FML','TMS','CAR','FCS','SCO','CPX','DAT','INF','SEC','FIN','NOC'];
+const hub=$('#s4hub'),cx=320,cy=320,R=245;const nodes=[];
+teams.forEach((tm,i)=>{const a=-Math.PI/2+i*2*Math.PI/teams.length,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+ const ln=sv('line',{x1:cx,y1:cy,x2:cx,y2:cy,stroke:'#9a9ca2','stroke-width':2},hub);
+ const g=sv('g',{opacity:0},hub);sv('circle',{cx:x,cy:y,r:44,fill:'#fff',stroke:'#0c0c0d','stroke-width':2.5},g);const tx=sv('text',{x:x,y:y+9,'text-anchor':'middle','font-size':24,'font-weight':600,'font-family':'Inter'},g);tx.textContent=tm;nodes.push({ln,g,x,y})});
+const cg=sv('g',{},hub);sv('circle',{cx,cy,r:78,fill:'#ff4f00'},cg);const ct=sv('text',{x:cx,y:cy-2,'text-anchor':'middle','font-size':30,'font-weight':700,fill:'#fff','font-family':'Inter'},cg);ct.textContent='PLN';const ct2=sv('text',{x:cx,y:cy+30,'text-anchor':'middle','font-size':20,fill:'#fff','font-family':'Inter'},cg);ct2.textContent='Keystone core';
+const probs=['Solver latency at network scale','Exactly-once events','Parity-gated cutover','Carrier EDI → API','41 TB backfill','Peak code freeze'];
+$('#s4probs').innerHTML=probs.map((p,i)=>`<span class="chip" data-in="${5.6+i*.18}" style="font-size:22px;padding:12px 18px">${p}</span>`).join('');
+hooks.s4=t=>{cg.setAttribute('opacity',clamp((t-1.2)/.5));nodes.forEach((n,i)=>{const p=ease(clamp((t-2.2-i*.18)/.6));n.ln.setAttribute('x2',cx+(n.x-cx)*p);n.ln.setAttribute('y2',cy+(n.y-cy)*p);n.g.setAttribute('opacity',clamp((t-2.6-i*.18)/.3))})};ends.s4=7.4;
+
+// ---------- S5 work back plan timeline
+const svg=$('#s5svg');const d0=Date.UTC(2026,11,1),d1=Date.UTC(2028,1,15);
+const X=s=>{const [y,m,d]=s.split('-').map(Number);return 20+(Date.UTC(y,m-1,d)-d0)/(d1-d0)*1620};
+const AX=560;
+// freeze band
+const fz=sv('rect',{x:X('2027-10-15'),y:0,width:X('2028-01-05')-X('2027-10-15'),height:AX,fill:'#d7d8db',opacity:0},svg);
+const fzt=sv('text',{x:(X('2027-10-15')+X('2028-01-05'))/2,y:30,'text-anchor':'middle','font-size':22,fill:'#55575c','font-family':'Inter',opacity:0},svg);fzt.textContent='Peak code freeze';
+sv('line',{x1:0,y1:AX,x2:1660,y2:AX,stroke:'#0c0c0d','stroke-width':3},svg);
+['2027-01-01','2027-03-01','2027-05-01','2027-07-01','2027-09-01','2027-11-01','2028-01-01'].forEach(m=>{const x=X(m);sv('line',{x1:x,y1:AX,x2:x,y2:AX+14,stroke:'#0c0c0d','stroke-width':2},svg);const t=sv('text',{x,y:AX+46,'text-anchor':'middle','font-size':22,fill:'#55575c','font-family':'Inter'},svg);const dt=new Date(m+'T00:00:00Z');t.textContent=dt.toLocaleString('en-US',{month:'short',timeZone:'UTC'})+' '+String(dt.getUTCFullYear()).slice(2)});
+const marker=(date,label,color,y)=>{const g=sv('g',{opacity:0},svg);const x=X(date);sv('line',{x1:x,y1:y,x2:x,y2:AX,stroke:color,'stroke-width':3},g);sv('circle',{cx:x,cy:AX,r:9,fill:color},g);const t=sv('text',{x:x+10,y:y+4,'font-size':24,'font-weight':600,fill:color,'font-family':'Inter'},g);t.textContent=label;return g};
+const mToday=marker('2026-12-14','Today','#55575c',60);
+const mGA=marker('2027-09-15','GA 2027-09-15','#ff4f00',60);
+const mDec=marker('2028-01-31','Retire Atlas','#0c0c0d',100);mDec.querySelector('text').setAttribute('text-anchor','end');mDec.querySelector('text').setAttribute('x',X('2028-01-31')-12);
+const bars=[['Solver v1','2026-12-14','2027-02-09'],['Shadow mode','2027-02-10','2027-02-24'],['Pilot','2027-03-01','2027-03-12'],['Parity exit','2027-03-15','2027-04-09'],['Wave 1','2027-04-26','2027-05-28'],['Wave 2','2027-06-01','2027-07-07'],['Wave 3','2027-07-08','2027-08-11'],['Wave 4','2027-08-12','2027-09-01']];
+const bObjs=bars.map((b,i)=>{const y=120+i*50;const r=sv('rect',{x:X(b[1]),y,width:0,height:26,rx:4,fill:'#3a3c41'},svg);const t=sv('text',{x:X(b[1]),y:y-6,'font-size':20,fill:'#0c0c0d','font-family':'Inter',opacity:0},svg);t.textContent=b[0];return{r,t,w:X(b[2])-X(b[1]),i}});
+// backward pass arrow
+const back=sv('line',{x1:X('2027-09-15'),y1:AX-26,x2:X('2027-09-15'),y2:AX-26,stroke:'#ff4f00','stroke-width':4,'stroke-dasharray':'12 8'},svg);
+const backHead=sv('path',{d:'',fill:'#ff4f00'},svg);
+const backT=sv('text',{x:X('2027-01-10'),y:AX-42,'font-size':24,fill:'#ff4f00','font-weight':600,'font-family':'Inter',opacity:0},svg);backT.textContent='← Backward pass: latest finish for every task = need-by dates';
+// float bracket
+const fl=sv('g',{opacity:0},svg);const fx1=X('2027-09-02'),fx2=X('2027-09-15');sv('rect',{x:fx1,y:466,width:fx2-fx1,height:40,fill:'#ff4f00',opacity:.25},fl);sv('line',{x1:fx1,y1:458,x2:fx1,y2:514,stroke:'#ff4f00','stroke-width':3},fl);const ft=sv('text',{x:fx2+14,y:494,'font-size':26,'font-weight':700,fill:'#ff4f00','font-family':'Inter'},fl);ft.textContent='8 working days of float';
+const fwdT=sv('text',{x:X('2026-12-20'),y:AX+84,'font-size':24,'font-weight':600,fill:'#3a3c41','font-family':'Inter',opacity:0},svg);fwdT.textContent='Forward pass from today → forecast →';
+hooks.s5=t=>{
+ mToday.setAttribute('opacity',clamp((t-1.2)/.4));mGA.setAttribute('opacity',clamp((t-1.6)/.4));fz.setAttribute('opacity',.9*clamp((t-2.2)/.4));fzt.setAttribute('opacity',clamp((t-2.2)/.4));mDec.setAttribute('opacity',clamp((t-2.8)/.4));
+ const p=ease(clamp((t-4)/3.2)),xs=X('2027-09-15'),xe=X('2026-12-14'),x=xs+(xe-xs)*p;back.setAttribute('x2',x);backHead.setAttribute('d',p>0?`M${x-2},${AX-26} l18,-11 v22 z`:'');backT.setAttribute('opacity',clamp((t-5)/.5));
+ fwdT.setAttribute('opacity',clamp((t-8.6)/.4));
+ bObjs.forEach(b=>{const q=ease(clamp((t-9-b.i*.5)/.55));b.r.setAttribute('width',b.w*q);b.t.setAttribute('opacity',q>0?1:0);b.r.setAttribute('fill',(t>16.2&&b.i==0)?'#ff4f00':'#3a3c41')});
+ fl.setAttribute('opacity',clamp((t-13.6)/.5));
+};ends.s5=17;
+
+// ---------- S6 terminal
+const cmd='$ python3 scripts/workback.py data/work-back-plan.csv \\\n    --holidays data/holidays.csv --status-date 2026-12-14 --gantt';
+const outp=['wrote examples/keystone/work-back-plan-calculated.md','','Anchor              Must finish  Forecast     Float  Verdict','M11 Network GA      2027-09-15   2027-09-02    8 wd  At risk: thin buffer','M12 Peak readiness  2027-10-01   2027-09-01   21 wd  On track','M13 Retire Atlas    2028-01-31   2028-01-26    3 wd  At risk: thin buffer'];
+const chain=[['T08 Solver v1','0 wd margin',1],['T12 Shadow mode','',0],['T22 Go/no-go','',0],['T23 Pilot','fixed 2027-03-01',0],['T24 Parity exit','',0],['T25–T28 Waves 1–4','',0],['T29 GA','8 wd float',0]];
+$('#s6chain').innerHTML=chain.map((c,i)=>`${i?`<span data-in="${8.9+i*.32}" style="font-size:30px;color:var(--nmute)">→</span>`:''}<span class="chip" data-in="${8.9+i*.32}" style="font-size:24px;${c[2]?'border-color:var(--acc);color:#fff;background:#3a1a0d':''}">${c[0]}${c[1]?` <span style="color:${c[2]?'var(--acc)':'var(--nmute)'};font-size:20px">· ${c[1]}</span>`:''}</span>`).join('');
+hooks.s6=t=>{const n=Math.floor(clamp((t-.8)/2.6)*cmd.length);let s=cmd.slice(0,n);if(t>3.8){const k=Math.min(outp.length,Math.floor((t-3.8)/.45)+1);s+='\n\n'+outp.slice(0,k).join('\n')}else s+=(Math.floor(t*2)%2?'▍':'');$('#s6term').textContent=s};ends.s6=11.5;
+
+// ---------- S7
+const deps=[['DEP-01','DAT → PLN','Schema registry HA',3,1],['DEP-07','TMS → PLN','Tender engine on Plan API',8,0],['DEP-11','NOC → PLN','Planner training',13,0],['DEP-14','SCO → PLN','Sort-plan integration',18,0],['DEP-02','DAT → PLN','Lakehouse event streams',28,0],['DEP-06','SEC → CAR','Carrier gateway pen test',33,0]];
+$('#s7rows').innerHTML=deps.map((d,i)=>`<div data-in="${1.4+i*.35}" style="display:grid;grid-template-columns:150px 210px 520px 1fr;align-items:center;gap:20px;font-size:32px"><span class="mono" style="font-size:24px;color:var(--mute)">${d[0]}</span><span style="font-weight:600">${d[1]}</span><span>${d[2]}</span><span style="display:flex;align-items:center;gap:16px"><i class="s7bar" data-v="${d[3]}" data-t="${1.7+i*.35}" style="display:block;height:30px;border-radius:5px;background:${d[4]?'var(--yel)':'var(--grn)'};width:0"></i><b style="font-weight:600">${d[3]} wd</b></span></div>`).join('');
+hooks.s7=t=>document.querySelectorAll('.s7bar').forEach(b=>{b.style.width=(ease(clamp((t-+b.dataset.t)/.8))*+b.dataset.v*17)+'px'});ends.s7=9.6;
+
+// ---------- S8
+const days=[['Monday','Dependency sync','dependency-map'],['Tuesday','Re-run the plan','work-back-plan'],['Wednesday','Risk review','raid-log'],['Thursday','WPR + WBR','weekly-program-review'],['Friday','Status email','weekly-status-email'],['Monthly','Steering committee','executive-brief']];
+$('#s8cards').innerHTML=days.map((d,i)=>`<div data-in="${1.2+i*.45}" style="background:var(--panel);border:2px solid ${i==4?'var(--acc)':'var(--line)'};border-radius:12px;padding:22px 20px;min-height:200px"><div style="font-size:24px;color:var(--mute)">${d[0]}</div><div style="font-size:30px;font-weight:600;margin-top:8px;line-height:1.15">${d[1]}</div><div class="mono" style="font-size:17px;color:var(--acc);margin-top:16px">${d[2]}</div></div>`).join('');
+
+// ---------- S9
+const steps=[['1','Get the code','git clone https://github.com/raghuramrnair4u/tpm-playbook'],['2','Install the skills','cp -r tpm-playbook/skills/* ~/.claude/skills/       # Claude Code\npython3 scripts/package_skills.py        # zips for Claude apps that support skills'],['3','Start with the orchestrator','"Here is my program fact sheet. Build a work back plan for GA on 2027-06-30."']];
+$('#s9steps').innerHTML=steps.map((s,i)=>`<div data-in="${1+i*1.6}" style="display:grid;grid-template-columns:90px 1fr;gap:26px;align-items:start"><div style="width:72px;height:72px;border-radius:50%;background:var(--acc);color:#fff;font-size:38px;font-weight:700;display:grid;place-items:center">${s[0]}</div><div><div style="font-size:38px;font-weight:600">${s[1]}</div><pre class="mono" style="margin-top:14px;background:#0b0b0c;border:2px solid #2a2c30;border-radius:10px;padding:18px 24px;font-size:24px;line-height:1.5;color:${i==2?'var(--nink)':'#9fe0b4'};white-space:pre-wrap">${s[2]}</pre></div></div>`).join('');
+
+// ---------- S10
+const bts=[['Reads program/README.md','The single source of facts'],['tpm-program-orchestrator','Routes to the right skill'],['weekly-status-email','Format, rules, quality bar'],['raid_report.py','Top risks and dependency margin']];
+$('#s10steps').innerHTML=bts.map((b,i)=>`<div data-in="${2+i*.7}" style="background:#fff;border:2px solid var(--line);border-left:6px solid var(--acc);border-radius:10px;padding:16px 20px"><div class="mono" style="font-size:22px;font-weight:600">${b[0]}</div><div style="font-size:22px;color:var(--mute);margin-top:4px">${b[1]}</div></div>`).join('');
+const resp='Subject: [Keystone] Week 50 status: Yellow: pilot holds, but the solver now has zero days of margin\n\nTL;DR\n• Yellow (unchanged). GA 2027-09-15 holds with 8 working days of float; the pilot on 2027-03-01 holds with 0 days of margin.\n• Solver p95 improved 235 → 210 s (target 90 s). Fallback framework goes to the SVP on Thursday.\n• Ask: VP Carrier Relations + VP Finance, approve 4 contract engineers ($380K) by 2026-12-18.';
+hooks.s10=t=>{const n=Math.floor(clamp((t-5.4)/4.8)*resp.length);$('#s10resp').textContent=resp.slice(0,n)+(t>5.4&&t<10.4?'▍':'')};ends.s10=10.6;
+
+// ---------- S11
+const story=[['Failover test fails','Postmortem'],['M2 slips +10 wd','Work back plan'],['3 wd margin left','Dependency map'],['Decide the solver fallback','WPR'],['Week 50 update','Status email'],['Fallback rule to steering','Executive brief']];
+$('#s11chain').innerHTML=story.map((s,i)=>`<div data-in="${1.2+i*.8}" style="position:relative;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:26px 22px;min-height:230px"><div style="font-size:22px;color:var(--mute)">${i+1}</div><div style="font-size:31px;font-weight:600;line-height:1.15;margin-top:10px">${s[0]}</div><div style="font-size:23px;color:var(--acc);font-weight:600;margin-top:20px">${s[1]}</div>${i<5?'<div style="position:absolute;right:-21px;top:96px;font-size:30px;color:var(--mute)">›</div>':''}</div>`).join('');
+
+// ---------- engine
+const animEnd=id=>{let m=ends[id]||0;document.querySelectorAll('#'+id+' [data-in]').forEach(e=>{m=Math.max(m,+e.dataset.in+(+(e.dataset.d||.6)))});return m};
+window.sceneIds=[...document.querySelectorAll('.scene')].map(s=>s.id);
+window.animEnd=animEnd;
+window.renderAt=(id,t)=>{document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===id));
+ document.querySelectorAll('#'+id+' [data-in]').forEach(e=>{const p=ease(clamp((t-+e.dataset.in)/(+(e.dataset.d||.6))));e.style.opacity=p;e.style.transform=`translateY(${(1-p)*22}px)`});
+ hooks[id]&&hooks[id](t);};
+}
+</script>
+</body></html>

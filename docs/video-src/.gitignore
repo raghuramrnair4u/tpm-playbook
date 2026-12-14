@@ -1,0 +1,7 @@
+parts/
+*.wav
+plan.json
+list.txt
+silent.mp4
+*.tmp.mp4
+tpm-playbook-overview.mp4

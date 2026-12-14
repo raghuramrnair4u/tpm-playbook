@@ -98,7 +98,7 @@ program/            The fictional program: fact sheet, teams, architecture, chal
 skills/<artifact>/  SKILL.md + template.md for each TPM artifact (20 skills)
 examples/keystone/  Each artifact filled in for Keystone (all consistent with program/ and data/)
 data/               Work back plan, RAID log, dependencies and holidays as CSV
-docs/               3-minute overview video and poster
+docs/               Overview video and poster; docs/video-src/ rebuilds the video
 scripts/            workback.py · raid_report.py · package_skills.py
 ```
 

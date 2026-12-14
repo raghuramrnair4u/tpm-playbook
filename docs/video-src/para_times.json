@@ -1,0 +1,53 @@
+[
+ {
+  "start": 0.0,
+  "prev_end": 0
+ },
+ {
+  "start": 9.76,
+  "prev_end": 9.48
+ },
+ {
+  "start": 26.56,
+  "prev_end": 26.28
+ },
+ {
+  "start": 44.56,
+  "prev_end": 44.08
+ },
+ {
+  "start": 64.68,
+  "prev_end": 64.64
+ },
+ {
+  "start": 89.6,
+  "prev_end": 89.36
+ },
+ {
+  "start": 104.08,
+  "prev_end": 103.84
+ },
+ {
+  "start": 115.88,
+  "prev_end": 115.84
+ },
+ {
+  "start": 134.16,
+  "prev_end": 134.08
+ },
+ {
+  "start": 146.4,
+  "prev_end": 146.32
+ },
+ {
+  "start": 159.6,
+  "prev_end": 159.44
+ },
+ {
+  "start": 173.44,
+  "prev_end": 173.04
+ },
+ {
+  "end": 179.68
+ }
+]
