@@ -1,0 +1,15 @@
+id,provider,consumer,deliverable,wbp_task,owner_role,committed_date,need_by_commit,need_by_latest,status,notes
+DEP-01,DAT,PLN,Schema registry HA with passing AZ failover game day,T02,EM Streaming Platform,2027-01-06,2027-01-11,2027-02-05,Yellow,Slipped from 2026-12-18 after failover test (I-01); parity harness starts the day after
+DEP-02,DAT,PLN,WMS and OMS streams landing in lakehouse,T03,EM Lakehouse Ingestion,2026-12-31,2027-02-11,2027-02-24,Green,
+DEP-03,DAT,FML,41 TB historical backfill,T04,EM Lakehouse Ingestion,2027-02-16,2027-03-26,2027-04-07,Green,Starts 2027-01-04 after ingestion lands
+DEP-04,FML,PLN,Forecast models validated on lakehouse features,T07,Applied Science Manager Forecasting,2027-03-16,2027-04-23,2027-05-05,Green,Backtest gate R-08
+DEP-05,CAR,PLN,Top 40 carriers live on gateway,T14,Director Carrier Integration,2027-02-12,2027-04-23,2027-05-05,Yellow,Forecast 2027-03-05; West carriers prioritized; contractor ask A1
+DEP-06,SEC,CAR,Carrier gateway pen test with no open critical or high findings,T15,Security Engineering Manager,2027-01-06,2027-02-24,2027-03-22,Green,Vendor slot secured
+DEP-07,TMS,PLN,Tender engine consumes Plan API,T16,EM Tendering,2027-02-11,2027-02-24,2027-03-22,Green,Needs Plan API v1 (2026-12-29)
+DEP-08,FCS,PLN,WMS ready-to-ship outbound events,T17,EM Outbound Systems,2026-12-29,2027-02-24,2027-03-22,Green,
+DEP-09,CPX,PLN,Promise service consumes lane-ETA stream,T18,EM Promise Platform,2027-02-04,2027-04-23,2027-05-05,Green,Behind a flag until Wave 1
+DEP-10,INF,PLN,Multi-region infrastructure and DR proven,T20,SRE Manager Planning,2027-02-09,2027-04-09,2027-04-21,Green,
+DEP-11,NOC,PLN,Planner SOPs and training curriculum,T21,Director Network Ops Training,2027-02-04,2027-02-24,2027-03-22,Green,140 pilot users trained by 2027-02-24
+DEP-12,SEC,PLN,SOC 2 control evidence for Keystone services,T32,Compliance Program Manager,2027-02-24,2027-04-23,2027-05-05,Green,
+DEP-13,FIN,PLN,Benefits baseline methodology signed off,T33,Finance Manager Supply Chain,2027-01-29,2027-03-26,2027-04-07,Yellow,FIN asked to re-baseline; not yet staffed
+DEP-14,SCO,PLN,Sort center SOPs and sort-plan integration,T34,Senior Manager SC Ops Excellence,2027-01-28,2027-02-24,2027-03-22,Green,

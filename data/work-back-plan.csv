@@ -1,0 +1,35 @@
+id,task,owner,duration_wd,predecessors,status,remaining_wd,actual_finish,not_before,must_finish_by,milestone,baseline_finish
+T01,Streaming platform production clusters (3 regions),DAT,40,,done,,2026-11-20,,,,2026-11-20
+T02,Schema registry HA and contract tests,DAT,30,T01,in_progress,15,,,,M2,2026-12-18
+T03,Lakehouse ingestion of WMS and OMS event streams,DAT,30,T01,in_progress,12,,,,,2026-12-18
+T04,Historical backfill (41 TB / 3 years) to lakehouse,DAT,30,T03,not_started,,,,,,2027-02-12
+T05,Regional plan state store (distributed SQL),PLN,35,,in_progress,8,,,,,2026-12-18
+T06,Feature store parity for forecast features,FML,25,T03,not_started,,,,,,2027-02-05
+T07,Forecast models retrained and validated on lakehouse,FML,20,T04;T06,not_started,,,,,,2027-03-19
+T08,Solver v1: regional decomposition and warm start,PLN,60,,in_progress,38,,,,,2027-01-15
+T09,Solver performance hardening for 2.5x peak volume,PLN,30,T08,not_started,,,,,,2027-04-30
+T10,Plan API v1 (gRPC and REST),PLN,30,T05,in_progress,10,,,,,2026-12-23
+T11,Parity harness: daily Atlas vs Keystone diff,PLN,20,T02;T05,not_started,,,,,,2027-01-22
+T12,Solver shadow mode in West region,PLN,10,T08;T10;T11,not_started,,,,,M3,2027-01-29
+T13,Carrier gateway platform (API + EDI bridge),CAR,45,,done,,2026-10-30,,,,2026-10-30
+T14,Onboard top 40 carriers to gateway (22 of 40 live),CAR,60,T13,in_progress,55,,,,M4,2027-02-12
+T15,Carrier gateway security review and pen test,SEC,15,T13,not_started,,,,,,2027-01-15
+T16,TMS tender engine consumes Plan API,TMS,30,T10,not_started,,,,,,2027-02-12
+T17,WMS ready-to-ship outbound events,FCS,30,,in_progress,10,,,,,2027-01-08
+T18,Promise service consumes lane ETA stream,CPX,25,T10,not_started,,,,,,2027-02-26
+T19,Planner console v1 (overrides and what-if),PLN,30,T10,not_started,,,,,,2027-02-19
+T20,Multi-region infrastructure and DR (RTO 15m / RPO 1m),INF,30,T05,not_started,,,,,,2027-02-26
+T21,Planner SOPs and training curriculum (on console beta),NOC,25,T10,not_started,,,,,,2027-02-26
+T22,Wave 0 pilot go/no-go review,PLN,2,T12;T15;T16;T17;T19;T21;T34,not_started,,,,,,2027-02-26
+T23,Wave 0 pilot go-live and stabilization (FC-W03 + SC-W01),PLN,10,T22,not_started,,,2027-03-01,,M5,2027-03-12
+T24,Parity exit: 4 consecutive weeks within thresholds,PLN,20,T23;T33,not_started,,,,,M6,2027-04-09
+T25,Wave 1 West cutover and hypercare (10 FCs / 3 SCs),NOC,25,T24;T14;T18;T20;T07;T32,not_started,,,2027-04-26,,M7,2027-05-28
+T26,Wave 2 Central cutover and hypercare (11 FCs / 3 SCs),NOC,25,T25,not_started,,,,,M8,2027-07-07
+T27,Wave 3 Southeast cutover and hypercare (9 FCs / 3 SCs),NOC,25,T26,not_started,,,,,M9,2027-08-11
+T28,Wave 4 Northeast cutover and hypercare (8 FCs / 3 SCs),NOC,15,T27,not_started,,,,,M10,2027-09-01
+T29,Network-wide GA: Atlas set read-only,PLN,1,T28,not_started,,,,2027-09-15,M11,2027-09-15
+T30,Peak readiness: 2.5x load test and game days,INF,15,T09;T20;T27,not_started,,,,2027-10-01,M12,2027-10-01
+T31,Atlas decommissioned (Oracle and hardware retired),PLN,15,T29,not_started,,,2028-01-06,2028-01-31,M13,2028-01-26
+T32,SOC 2 control evidence for Keystone services,SEC,10,T20,not_started,,,,,,2027-03-26
+T33,Benefits baseline methodology signed off,FIN,10,,not_started,,,,,,2027-01-29
+T34,Sort center SOPs and sort plan integration,SCO,20,T10,not_started,,,,,,2027-02-26
